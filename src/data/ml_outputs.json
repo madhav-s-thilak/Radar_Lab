@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "id": "gmm",
+      "name": "Gaussian Mixture Model",
+      "type": "Unsupervised",
+      "description": "Probabilistic clustering model initialized with physics-based cluster means.",
+      "consensus": true,
+      "flagged_pct": 23.6
+    },
+    {
+      "id": "isoforest",
+      "name": "Isolation Forest",
+      "type": "Anomaly",
+      "description": "Detects meltwater as outliers in the feature space without distribution fitting.",
+      "consensus": true,
+      "flagged_pct": 5.0
+    },
+    {
+      "id": "ocsvm",
+      "name": "One-Class SVM",
+      "type": "Novelty",
+      "description": "Learns a maximum-margin hypersphere around ice traces to flag anomalies.",
+      "consensus": true,
+      "flagged_pct": 5.2
+    }
+  ],
+  "consensus_stats": {
+    "total_traces": 336252,
+    "melt_traces": 16352,
+    "melt_fraction": 4.2
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "id": "peak_power_db",
+      "name": "Peak Power (dB)",
+      "equation": "F_1 = \\max(w_{dB})",
+      "description": "Maximum signal power in the depth window. Liquid water produces a ~15 dB stronger echo than comparable dry ice.",
+      "python": "def compute_peak_power(waveform_db):\n    return np.max(waveform_db)",
+      "melt_direction": "High",
+      "physical_meaning": "Max echo strength"
+    },
+    {
+      "id": "echo_width_fwhm",
+      "name": "Echo Width (FWHM)",
+      "equation": "F_3 = \\max\\{z : w_{lin}(z) \\ge w_{peak}/2\\} - \\min\\{z : w_{lin}(z) \\ge w_{peak}/2\\}",
+      "description": "Full-Width at Half Maximum of the waveform in linear power. Specular meltwater gives FWHM ≈ 3-8 bins; rough ice gives 15-30 bins.",
+      "python": "def compute_fwhm(waveform_lin):\n    peak = np.max(waveform_lin)\n    half_max = peak / 2.0\n    indices = np.where(waveform_lin >= half_max)[0]\n    return indices[-1] - indices[0]",
+      "melt_direction": "Low",
+      "physical_meaning": "Pulse width"
+    },
+    {
+      "id": "abruptness",
+      "name": "Abruptness",
+      "equation": "F_4 = \\frac{\\max(|\\nabla w_{dB}|)}{w_{dB}^{max} - w_{dB}^{min}}",
+      "description": "Steepness of the leading edge normalised by the signal's dynamic range. High values indicate a very sharp transition.",
+      "python": "def compute_abruptness(waveform_db):\n    gradient = np.abs(np.diff(waveform_db))\n    dynamic_range = np.max(waveform_db) - np.min(waveform_db)\n    return np.max(gradient) / dynamic_range",
+      "melt_direction": "High",
+      "physical_meaning": "Leading edge steepness"
+    },
+    {
+      "id": "rsr_specularity",
+      "name": "RSR Specularity",
+      "equation": "F_{16} = P_{c,dB} - P_{n,dB}",
+      "description": "Primary discriminant. Ratio of coherent to incoherent power. >2 dB indicates mirror-like surface (meltwater).",
+      "python": "def compute_specularity(coherent_power, incoherent_power):\n    return 10 * np.log10(coherent_power / incoherent_power)",
+      "melt_direction": "High (>2 dB)",
+      "physical_meaning": "Coherent/Incoherent ratio"
+    }
+  ]
+}

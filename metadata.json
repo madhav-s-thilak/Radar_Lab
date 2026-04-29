@@ -1,0 +1,5 @@
+{
+  "name": "Antarctic Meltwater Radar Lab",
+  "description": "Interactive research platform for physics-driven detection of surface meltwater using radar and machine learning.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,16 @@
+{
+  "radargrams": [
+    {
+      "id": "img_01_20161118_06_032",
+      "filename": "img_01_20161118_06_032.mat",
+      "total_traces": 4057,
+      "melt_traces": 1151,
+      "melt_pct": 28.37,
+      "regions": {
+        "melt": [0, 1500],
+        "transition": [1500, 1600],
+        "ice": [1600, 4057]
+      }
+    }
+  ]
+}
